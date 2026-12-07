@@ -24,6 +24,7 @@ export default function LibraryPanel({ items, onClose, onOpen, onChange }: Props
   const file = useRef<HTMLInputElement>(null);
   const [q, setQ] = useState("");
   const [error, setError] = useState("");
+  const [pendingDelete, setPendingDelete] = useState<string | null>(null);
 
   useEffect(() => {
     const d = dialog.current;
@@ -99,15 +100,20 @@ export default function LibraryPanel({ items, onClose, onOpen, onChange }: Props
                 <button type="button" onClick={() => onOpen(s)}>
                   Open
                 </button>
-                <button
-                  type="button"
-                  className="btn-remove"
-                  onClick={() => {
-                    if (confirm(`Delete “${fill(s.title, s.vars)}” from your library?`)) onChange(items.filter((x) => x.scenario.id !== s.id));
-                  }}
-                >
-                  Delete
-                </button>
+                {pendingDelete === s.id ? (
+                  <>
+                    <button type="button" className="btn-remove" onClick={() => onChange(items.filter((x) => x.scenario.id !== s.id))}>
+                      Confirm delete
+                    </button>
+                    <button type="button" onClick={() => setPendingDelete(null)}>
+                      Keep
+                    </button>
+                  </>
+                ) : (
+                  <button type="button" className="btn-remove" onClick={() => setPendingDelete(s.id)} aria-label={`Delete ${fill(s.title, s.vars)}`}>
+                    Delete
+                  </button>
+                )}
               </div>
             </li>
           ))}
