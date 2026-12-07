@@ -16,24 +16,16 @@ hidden marking scheme, and the key terms for the topic.
 
 ---
 
-## The easy way: put it online (about 10 minutes, free)
+## The easy way: put it online (about 5 minutes, free)
 
-You need a free **GitHub** account (to hold the code) and a free **Vercel** account (to run the website).
+Click this button, sign in to Vercel with GitHub, and press **Deploy**:
 
-1. Create a GitHub account at <https://github.com/signup> if you don't have one.
-2. Make a new empty repository called `business-scenario-generator` at <https://github.com/new>,
-   then upload this folder's files to it (on the new repository page click **"uploading an existing file"**
-   and drag in everything *except* the `node_modules` and `.next` folders).
-3. Go to <https://vercel.com/new>, sign in with GitHub, choose the `business-scenario-generator` repository and press **Deploy**.
-4. After a minute you get a link like `https://business-scenario-generator-abc.vercel.app`. Bookmark it. That's the app.
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/sobottlesenterprise/business-scenario-generator&env=ANTHROPIC_API_KEY&envDescription=Optional%3A%20a%20Claude%20API%20key%20for%20AI-written%20scenarios.%20Leave%20blank%20to%20use%20the%20offline%20bank.)
 
-It works straight away using the offline scenario bank. To switch on AI-written scenarios, see below.
+Vercel asks for `ANTHROPIC_API_KEY`. Paste a key if you have one, or leave it blank to start with the offline bank (you can add a key later).
+After a minute you get a link like `https://business-scenario-generator-abc.vercel.app`. Bookmark it. That's the app.
 
-> **One-click button.** Once the code is on GitHub, you can also share this button (replace `YOUR-GITHUB-NAME`):
->
-> `[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/YOUR-GITHUB-NAME/business-scenario-generator&env=ANTHROPIC_API_KEY&envDescription=Optional%20Claude%20API%20key%20for%20AI-written%20scenarios)`
->
-> **Prefer Netlify?** At <https://app.netlify.com/start> pick the same GitHub repository and press **Deploy**. Netlify detects everything automatically.
+**Prefer Netlify?** At <https://app.netlify.com/start> choose GitHub, pick the `business-scenario-generator` repository and press **Deploy**. Netlify detects everything automatically.
 
 ### Switching on AI-written scenarios (optional)
 
